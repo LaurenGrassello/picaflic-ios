@@ -528,7 +528,7 @@ struct WatchlistsView: View {
             .toolbar {
                 ToolbarItem(placement: .principal) {
                     Text("New Personal Watchlist")
-                        .font(.headline.weight(.bold))
+                        .font(.subheadline.weight(.bold))
                         .foregroundStyle(Color("BrandGold"))
                 }
                 ToolbarItem(placement: .topBarLeading) {

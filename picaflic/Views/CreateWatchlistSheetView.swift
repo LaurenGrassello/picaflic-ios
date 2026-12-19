@@ -69,37 +69,40 @@ struct CreateWatchlistSheetView: View {
                                 await createWatchlist()
                             }
                         } label: {
-                            if isSubmitting {
-                                ProgressView()
-                                    .tint(.white)
-                                    .frame(maxWidth: .infinity)
-                                    .padding()
-                                    .background(Color("BrandGold"))
-                                    .clipShape(RoundedRectangle(cornerRadius: 14))
-                            } else {
-                                Text("Create Watchlist")
-                                    .font(.headline.weight(.semibold))
-                                    .foregroundStyle(.white)
-                                    .frame(maxWidth: .infinity)
-                                    .padding()
-                                    .background(canSubmit ? Color("BrandGold") : Color("BrandGold").opacity(0.3))
-                                    .clipShape(RoundedRectangle(cornerRadius: 14))
+                            Group {
+                                if isSubmitting {
+                                    ProgressView().tint(.white)
+                                } else {
+                                    Text("Create Watchlist")
+                                        .font(.headline.weight(.semibold))
+                                        .foregroundStyle(.white)
+                                }
                             }
+                            .frame(maxWidth: .infinity)
+                            .padding()
+                            .background(Color("BrandGold"))
+                            .clipShape(RoundedRectangle(cornerRadius: 14))
                         }
-                        .buttonStyle(.plain)
                         .disabled(!canSubmit || isSubmitting)
                     }
                     .padding(20)
                 }
             }
-            .navigationTitle("New Watchlist")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Text("New Watchlist")
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(Color("BrandGold"))
+                }
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("Cancel") {
+                    Button {
                         dismiss()
+                    } label: {
+                        Text("Cancel")
+                            .font(.body.weight(.semibold))
+                            .foregroundStyle(Color("BrandTeal"))
                     }
-                    .foregroundStyle(Color("BrandSand"))
                 }
             }
         }
