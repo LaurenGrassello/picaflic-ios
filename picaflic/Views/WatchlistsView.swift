@@ -524,12 +524,21 @@ struct WatchlistsView: View {
                 }
                 .padding(.top, 24)
             }
-            .navigationTitle("New Personal Watchlist")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Text("New Personal Watchlist")
+                        .font(.headline.weight(.bold))
+                        .foregroundStyle(Color("BrandGold"))
+                }
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("Cancel") { showCreatePersonalSheet = false }
-                        .foregroundStyle(Color("BrandSand"))
+                    Button {
+                        showCreatePersonalSheet = false
+                    } label: {
+                        Text("Cancel")
+                            .font(.body.weight(.semibold))
+                            .foregroundStyle(Color("BrandTeal"))
+                    }
                 }
             }
         }
